@@ -2,55 +2,9 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "steady-demo-v2";
-  const OLD_STORAGE_KEYS = ["steady-demo-v1"];
+  const STORAGE_KEY = "nudge-demo-v4";
+  const OLD_STORAGE_KEYS = ["steady-demo-v1", "steady-demo-v2", "steady-demo-v3", "nudge-demo-v3"];
   const PATIENT_NAME = "Margaret";
-  const DEFAULT_MEDICINES = [
-    {
-      id: "med-amlodipine",
-      name: "Amlodipine 5 mg",
-      colour: "White and blue",
-      dose: "1 tablet",
-      time: "08:00",
-      detail: "for blood pressure",
-      spokenName: "white and blue blood pressure pill",
-      spokenDrug: "Amlodipine, 5 milligrams",
-      voice: true,
-    },
-    {
-      id: "med-metformin",
-      name: "Metformin 500 mg",
-      colour: "White",
-      dose: "1 tablet",
-      time: "08:00",
-      detail: "with breakfast · for diabetes",
-      spokenName: "white diabetes pill",
-      spokenDrug: "Metformin, 500 milligrams",
-      voice: true,
-    },
-    {
-      id: "med-donepezil",
-      name: "Donepezil 5 mg",
-      colour: "White",
-      dose: "1 tablet",
-      time: "20:00",
-      detail: "for memory",
-      spokenName: "white memory pill",
-      spokenDrug: "Donepezil, 5 milligrams",
-      voice: true,
-    },
-    {
-      id: "med-atorvastatin",
-      name: "Atorvastatin 20 mg",
-      colour: "White",
-      dose: "1 tablet",
-      time: "20:00",
-      detail: "for cholesterol",
-      spokenName: "white cholesterol pill",
-      spokenDrug: "Atorvastatin, 20 milligrams",
-      voice: true,
-    },
-  ];
 
   // Demo only: the app does not read the photo with OCR.
   // After a short "Reading…" pause it fills these sample medicines
@@ -211,11 +165,9 @@
         localStorage.removeItem(key);
       });
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return seed();
+      if (!raw) return startFresh();
       const saved = JSON.parse(raw);
-      state.medicines = Array.isArray(saved.medicines) && saved.medicines.length
-        ? saved.medicines
-        : DEFAULT_MEDICINES.map(copyMed);
+      state.medicines = Array.isArray(saved.medicines) ? saved.medicines : [];
       state.taken = saved.taken && typeof saved.taken === "object" ? saved.taken : {};
       state.date = saved.date || todayKey();
       if (state.date !== todayKey()) {
@@ -225,12 +177,12 @@
       }
     } catch (err) {
       console.warn("Could not read saved demo data; starting fresh.", err);
-      seed();
+      startFresh();
     }
   }
 
-  function seed() {
-    state.medicines = DEFAULT_MEDICINES.map(copyMed);
+  function startFresh() {
+    state.medicines = [];
     state.taken = {};
     state.date = todayKey();
     persist();
@@ -329,6 +281,9 @@
 
   function talkScript(med) {
     if (!med) {
+      if (!state.medicines.length) {
+        return "Hello " + PATIENT_NAME + ". There are no medicines on your list yet. You can add your prescription in Setup.";
+      }
       return "Hello " + PATIENT_NAME + ". You have already taken today's medicines. You're all set. I'm here if you'd like to talk.";
     }
     let line = "Hello " + PATIENT_NAME + ". Have you taken your " + friendlyName(med) + "? That's " + spokenDrug(med) + ", " + tabletPhrase(med) + ".";
@@ -515,10 +470,25 @@
       });
 
     const times = Object.keys(byTime).sort();
-    if (!times.length && !takenRows.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "No medicines added yet. Ask your family member to add them in Setup.";
+    const isEmpty = !state.medicines.length;
+    els.screens.today.classList.toggle("today-empty", isEmpty);
+    if (isEmpty) {
+      const empty = document.createElement("div");
+      empty.className = "empty empty-today";
+      const title = document.createElement("p");
+      title.className = "empty-title";
+      title.textContent = "No medicines yet";
+      const copy = document.createElement("p");
+      copy.className = "empty-copy";
+      copy.textContent = "Add your prescription in Setup to see today's medicines.";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn";
+      btn.textContent = "Go to Setup";
+      btn.addEventListener("click", function () { showScreen("setup"); });
+      empty.appendChild(title);
+      empty.appendChild(copy);
+      empty.appendChild(btn);
       list.appendChild(empty);
       return;
     }
@@ -642,6 +612,10 @@
   }
 
   function renderReminder() {
+    if (!state.medicines.length) {
+      showScreen("today");
+      return;
+    }
     state.flowStep = "ask";
     state.answerLock = false;
     lastSpokenAnswer = "";
@@ -1151,6 +1125,13 @@
   function renderHistory() {
     const takenMeds = state.medicines.filter(function (m) { return isTaken(m.id); });
     els.historyList.replaceChildren();
+    if (!state.medicines.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "No medicines added yet. Add a prescription in Setup first.";
+      els.historyList.appendChild(empty);
+      return;
+    }
     if (!takenMeds.length) {
       const empty = document.createElement("p");
       empty.className = "empty";
@@ -1167,6 +1148,10 @@
   }
 
   function talkToMia() {
+    if (!state.medicines.length) {
+      showScreen("setup");
+      return;
+    }
     const next = nextUntaken();
     if (next) {
       showScreen("reminder", { medicineId: next.id, chatOnly: false });
@@ -1176,10 +1161,10 @@
   }
 
   function resetDemo() {
-    const ok = window.confirm("Reset the demo? This clears ticks and restores the sample medicines.");
+    const ok = window.confirm("Reset the demo? This clears today's medicines and ticks.");
     if (!ok) return;
     stopReminderMedia();
-    seed();
+    startFresh();
     state.currentId = null;
     showScreen("today");
   }
@@ -1658,7 +1643,13 @@
   const opening = screenFromHash();
   if (opening === "directions") {
     const first = nextUntaken() || state.medicines[0];
-    showScreen("reminder", { medicineId: first ? first.id : null, chatOnly: false, preview: "directions" });
+    if (first) {
+      showScreen("reminder", { medicineId: first.id, chatOnly: false, preview: "directions" });
+    } else {
+      showScreen("today");
+    }
+  } else if ((opening === "reminder" || opening === "done") && !state.medicines.length) {
+    showScreen("today");
   } else {
     showScreen(opening);
   }

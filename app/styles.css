@@ -620,6 +620,32 @@ button { cursor: pointer; font-family: inherit; }
   border-radius: 18px;
 }
 
+.empty-today {
+  padding: 32px 22px 28px;
+}
+
+.empty-today .empty-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.empty-today .empty-copy {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.empty-today .btn {
+  margin-top: 0;
+}
+
+#screen-today.today-empty .talk-btn {
+  display: none;
+}
+
 .reset-wrap { margin: 22px 0 8px; text-align: center; }
 
 .reset-link {
