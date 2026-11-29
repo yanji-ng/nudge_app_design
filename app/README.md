@@ -75,5 +75,6 @@ In the Terminal window, press **Ctrl + C**.
   - **Metformin 500 mg** — white diabetes pill, 8:00 am with breakfast
   - **Donepezil 5 mg** — white memory pill, 8:00 pm
   - **Atorvastatin 20 mg** — white cholesterol pill, 8:00 pm
-- The carer **Settings** screen lets you add another medicine.
+- In **Setup**, tap **Upload prescription photo** to demo adding Margaret's four medicines. After a short “Reading your prescription…” pause, check each medicine with **Next**, then **Finish**. (This uses sample data, not real OCR.)
+- You can also add one medicine at a time with **Enter details manually**.
 - Chrome works best. Safari or another browser may not support the avatar as well.

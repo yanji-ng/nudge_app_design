@@ -26,7 +26,8 @@
 
 html, body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
   background: #e8e5de;
   color: var(--charcoal);
   font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -34,6 +35,7 @@ html, body {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   padding: 18px 12px;
@@ -42,16 +44,26 @@ body {
 .phone {
   width: 390px;
   max-width: 100%;
-  min-height: min(844px, calc(100vh - 24px));
+  height: 844px;
+  max-height: calc(100dvh - 36px);
   background: var(--sand);
-  border: 8px solid #34424d;
-  border-radius: 36px;
+  border: 10px solid #2c3640;
+  border-radius: 44px;
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow:
+    0 0 0 1px #1a2228,
+    0 18px 50px rgba(29, 53, 87, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   position: relative;
-  padding: 0 18px calc(78px + env(safe-area-inset-bottom));
+  padding: 0 0 calc(78px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
+}
+
+.status-bar,
+.header,
+.nav {
+  flex-shrink: 0;
 }
 
 .status-bar {
@@ -61,7 +73,7 @@ body {
   align-items: center;
   font-size: 11px;
   font-weight: 700;
-  padding: 0 7px;
+  padding: 0 25px;
   color: #34424d;
 }
 
@@ -69,7 +81,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 0 18px;
+  padding: 9px 18px 18px;
 }
 
 .brand img {
@@ -180,7 +192,16 @@ h1 {
 }
 
 .screen[hidden] { display: none; }
-.screen { flex: 1; min-width: 0; }
+.screen {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 18px 12px;
+}
 
 .card {
   background: var(--white);
@@ -382,7 +403,7 @@ button { cursor: pointer; font-family: inherit; }
   color: var(--navy);
 }
 
-.phone.setup-open .nav { display: none; }
+/* Keep the tab bar pinned in Setup so you can move in and out of the section. */
 
 .callout {
   background: var(--white);
@@ -614,11 +635,13 @@ button { cursor: pointer; font-family: inherit; }
 
 .top-action { margin: 0; width: auto; }
 
-@media (max-width: 430px) {
+@media (max-width: 499px) {
   body { padding: 0; }
   .phone {
     width: 100%;
-    min-height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 100dvh;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -655,3 +678,247 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 .directions li { margin: 0 0 10px; }
+/* Prescription upload wizard */
+.app-banner {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-weight: 800;
+  font-size: 17px;
+  text-align: center;
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+
+.rx-upload-box .btn {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.rx-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(29, 53, 87, 0.62);
+  overflow: hidden;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rx-modal[hidden] { display: none; }
+
+.rx-modal-card {
+  position: relative;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 16px 12px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.rx-modal-title {
+  margin: 0 44px 4px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+
+.rx-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rx-close:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.rx-thumb {
+  display: none;
+  width: 100%;
+  max-height: 52px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  margin: 0 0 6px;
+  flex: none;
+}
+
+.rx-thumb.visible { display: block; }
+
+.rx-reading {
+  text-align: center;
+  padding: 28px 8px 20px;
+  color: var(--navy);
+}
+
+.rx-reading p {
+  margin: 16px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.rx-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #d8d2c7;
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+.rx-found {
+  margin: 0 0 1px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: center;
+}
+
+.rx-patient {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.rx-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin: 2px 0 6px;
+}
+
+.rx-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c9c1b3;
+}
+
+.rx-dot.done { background: var(--amber); }
+
+.rx-dot.active {
+  background: var(--navy);
+  width: 12px;
+  height: 12px;
+}
+
+.rx-step-title {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rx-time-row {
+  display: flex;
+  gap: 10px;
+}
+
+.rx-time-row .btn {
+  margin-top: 0;
+  flex: 1;
+}
+
+.rx-time-row .btn[aria-pressed="true"] {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.rx-actions {
+  display: flex;
+  gap: 10px;
+  flex: none;
+  background: var(--sand);
+  border-top: 1px solid var(--line);
+  margin: 0 -16px -12px;
+  padding: 8px 16px 12px;
+}
+
+.rx-actions .btn {
+  flex: 1;
+  margin-top: 8px;
+}
+
+#rx-review .label { margin: 10px 0 4px; }
+#rx-review .label:first-of-type { margin-top: 4px; }
+
+
+#rx-review {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#rx-review[hidden] { display: none; }
+
+#rx-form {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+/* Hide the OS overlay scrollbar and draw a slim, always-visible one in the frame. */
+.screen,
+#rx-form {
+  scrollbar-width: none;
+}
+
+.screen::-webkit-scrollbar,
+#rx-form::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.phone-scrollbar {
+  position: absolute;
+  right: 5px;
+  width: 6px;
+  background: #e6e1d7;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 21;
+  opacity: 0;
+}
+
+.phone-scrollbar.visible { opacity: 1; }
+
+.phone-scrollbar-thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 8px;
+  min-height: 28px;
+}

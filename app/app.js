@@ -52,6 +52,72 @@
     },
   ];
 
+  // Demo only: the app does not read the photo with OCR.
+  // After a short "Reading…" pause it fills these sample medicines
+  // from Margaret Smith's demo prescription.
+  const DEMO_PRESCRIPTION = {
+    patient: "Margaret Smith",
+    medicines: [
+      {
+        id: "med-amlodipine",
+        name: "Amlodipine 5 mg",
+        dose: "5 mg",
+        purpose: "blood pressure",
+        time: "08:00",
+        instructions: "One tablet each morning",
+        colour: "White and blue pill",
+        quantity: "28",
+        spokenName: "white and blue blood pressure pill",
+        spokenDrug: "Amlodipine, 5 milligrams",
+      },
+      {
+        id: "med-metformin",
+        name: "Metformin 500 mg",
+        dose: "500 mg",
+        purpose: "diabetes",
+        time: "08:00",
+        instructions: "With breakfast",
+        colour: "White pill",
+        quantity: "28",
+        spokenName: "white diabetes pill",
+        spokenDrug: "Metformin, 500 milligrams",
+      },
+      {
+        id: "med-donepezil",
+        name: "Donepezil 5 mg",
+        dose: "5 mg",
+        purpose: "memory",
+        time: "20:00",
+        instructions: "One each evening",
+        colour: "White pill",
+        quantity: "28",
+        spokenName: "white memory pill",
+        spokenDrug: "Donepezil, 5 milligrams",
+      },
+      {
+        id: "med-atorvastatin",
+        name: "Atorvastatin 20 mg",
+        dose: "20 mg",
+        purpose: "cholesterol",
+        time: "20:00",
+        instructions: "One each evening",
+        colour: "White pill",
+        quantity: "28",
+        spokenName: "white cholesterol pill",
+        spokenDrug: "Atorvastatin, 20 milligrams",
+      },
+    ],
+  };
+
+  const rxWizard = {
+    open: false,
+    step: 0,
+    photoDataUrl: "",
+    medicines: [],
+    timer: null,
+    bannerTimer: null,
+  };
+
   const state = {
     medicines: [],
     taken: {}, // { [id]: "2026-11-29T08:04:00.000Z" }
@@ -102,8 +168,30 @@
     form: document.getElementById("setup-form"),
     medicineDetails: document.getElementById("medicine-details"),
     manualEntry: document.getElementById("manual-entry"),
-    photoInput: document.getElementById("medicine-photo-camera"),
+    photoInput: document.getElementById("prescription-photo-input"),
     photoPreview: document.getElementById("photo-preview"),
+    setupBanner: document.getElementById("app-banner"),
+    todayBanner: document.getElementById("today-banner"),
+    rxModal: document.getElementById("rx-modal"),
+    rxClose: document.getElementById("rx-close"),
+    rxThumb: document.getElementById("rx-thumb"),
+    rxReading: document.getElementById("rx-reading"),
+    rxReview: document.getElementById("rx-review"),
+    rxFound: document.getElementById("rx-found"),
+    rxPatient: document.getElementById("rx-patient"),
+    rxDots: document.getElementById("rx-dots"),
+    rxStepTitle: document.getElementById("rx-step-title"),
+    rxForm: document.getElementById("rx-form"),
+    rxName: document.getElementById("rx-name"),
+    rxDose: document.getElementById("rx-dose"),
+    rxPurpose: document.getElementById("rx-purpose"),
+    rxTimeAm: document.getElementById("rx-time-am"),
+    rxTimePm: document.getElementById("rx-time-pm"),
+    rxInstructions: document.getElementById("rx-instructions"),
+    rxColour: document.getElementById("rx-colour"),
+    rxQuantity: document.getElementById("rx-quantity"),
+    rxBack: document.getElementById("rx-back"),
+    rxNext: document.getElementById("rx-next"),
     toggleVoice: document.getElementById("toggle-voice"),
     toggleRepeat: document.getElementById("toggle-repeat"),
     tabBar: document.getElementById("tab-bar"),
@@ -243,13 +331,25 @@
     if (!med) {
       return "Hello " + PATIENT_NAME + ". You have already taken today's medicines. You're all set. I'm here if you'd like to talk.";
     }
-    let line = "Hello " + PATIENT_NAME + ". Have you taken your " + friendlyName(med) + "? That's " + spokenDrug(med) + ", " + (med.dose || "1 tablet") + ".";
+    let line = "Hello " + PATIENT_NAME + ". Have you taken your " + friendlyName(med) + "? That's " + spokenDrug(med) + ", " + tabletPhrase(med) + ".";
     line += " You can say yes, not yet, or I'm not sure.";
     return line;
   }
 
   function needsFood(med) {
-    return Boolean(med && (/breakfast|food|diabetes/i.test(med.detail || "") || /metformin/i.test(med.name || "")));
+    return Boolean(med && (
+      /breakfast|food|diabetes/i.test(med.detail || "") ||
+      /breakfast|food/i.test(med.instructions || "") ||
+      /metformin/i.test(med.name || "")
+    ));
+  }
+
+  function tabletPhrase(med) {
+    if (med && med.instructions && /\b(tablet|capsule|pill)\b/i.test(med.instructions)) {
+      if (/^(one|1)\b/i.test(med.instructions.trim())) return "1 tablet";
+    }
+    if (med && med.dose && /\b(tablet|capsule|pill)\b/i.test(med.dose)) return med.dose;
+    return "1 tablet";
   }
 
   function nextAfter(med) {
@@ -275,7 +375,7 @@
       : "Take one tablet with a glass of water.";
     return [
       "Your pill box is on the kitchen counter.",
-      "Look in today's compartment for your " + friendlyName(med) + ". That's " + spokenDrug(med) + ", " + (med.dose || "1 tablet") + ".",
+      "Look in today's compartment for your " + friendlyName(med) + ". That's " + spokenDrug(med) + ", " + tabletPhrase(med) + ".",
       food,
       "When you have taken it, press I've taken it now.",
     ];
@@ -343,6 +443,8 @@
     }
   }
 
+  let updateFrameScrollbar = function () {};
+
   function showScreen(name, opts) {
     opts = opts || {};
     if (state.screen === "reminder" && name !== "reminder") {
@@ -390,6 +492,7 @@
     if (location.hash !== hash) {
       history.replaceState(null, "", hash);
     }
+    requestAnimationFrame(updateFrameScrollbar);
   }
 
   function renderToday() {
@@ -1087,6 +1190,257 @@
     btn.classList.toggle("on", on);
   }
 
+  function namesMatch(a, b) {
+    return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+  }
+
+  function spokenNameFromPrescription(colour, purpose, name) {
+    const c = (colour || "").replace(/\bpills?\b/i, "").trim().toLowerCase();
+    const p = (purpose || "").replace(/^for\s+/i, "").trim().toLowerCase();
+    if (c && p) return c + " " + p + " pill";
+    if (c) return c + " pill";
+    return spokenNameFromForm(colour, name);
+  }
+
+  function buildDetail(purpose, instructions) {
+    const bits = [];
+    if ((instructions || "").trim()) bits.push(instructions.trim());
+    const p = (purpose || "").trim().replace(/^for\s+/i, "");
+    if (p) bits.push("for " + p);
+    return bits.join(" · ");
+  }
+
+  function prescriptionToMed(draft, photo) {
+    const purpose = (draft.purpose || "").trim();
+    const instructions = (draft.instructions || "").trim();
+    const colour = (draft.colour || "").trim();
+    const name = (draft.name || "").trim();
+    return {
+      id: draft.id || ("med-" + Date.now()),
+      name: name,
+      dose: (draft.dose || "").trim() || "1 tablet",
+      purpose: purpose,
+      instructions: instructions,
+      colour: colour,
+      quantity: String(draft.quantity == null ? "" : draft.quantity).trim(),
+      time: draft.time === "20:00" ? "20:00" : "08:00",
+      photo: photo || "",
+      detail: buildDetail(purpose, instructions),
+      spokenName: draft.spokenName || spokenNameFromPrescription(colour, purpose, name),
+      spokenDrug: draft.spokenDrug || spokenDrug({ name: name }),
+      voice: true,
+    };
+  }
+
+  function resizeImageToDataUrl(file, maxSize) {
+    return new Promise(function (resolve, reject) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        try {
+          resolve(canvas.toDataURL("image/jpeg", 0.8));
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("Could not read that picture."));
+      };
+      img.src = url;
+    });
+  }
+
+  function copyDraft(med) {
+    return Object.assign({}, med);
+  }
+
+  function showBanner(message) {
+    [els.setupBanner, els.todayBanner].forEach(function (el) {
+      if (!el) return;
+      el.textContent = message;
+      el.hidden = false;
+    });
+    if (rxWizard.bannerTimer) clearTimeout(rxWizard.bannerTimer);
+    rxWizard.bannerTimer = setTimeout(function () {
+      [els.setupBanner, els.todayBanner].forEach(function (el) {
+        if (!el) return;
+        el.hidden = true;
+        el.textContent = "";
+      });
+    }, 8000);
+  }
+
+  function setRxTime(hhmm) {
+    const isPm = hhmm === "20:00";
+    els.rxTimeAm.setAttribute("aria-pressed", isPm ? "false" : "true");
+    els.rxTimePm.setAttribute("aria-pressed", isPm ? "true" : "false");
+  }
+
+  function getRxTime() {
+    return els.rxTimePm.getAttribute("aria-pressed") === "true" ? "20:00" : "08:00";
+  }
+
+  function collectRxStep() {
+    const draft = rxWizard.medicines[rxWizard.step];
+    if (!draft) return false;
+    const name = els.rxName.value.trim();
+    const dose = els.rxDose.value.trim();
+    if (!name || !dose) return false;
+    draft.name = name;
+    draft.dose = dose;
+    draft.purpose = els.rxPurpose.value.trim();
+    draft.time = getRxTime();
+    draft.instructions = els.rxInstructions.value.trim();
+    draft.colour = els.rxColour.value.trim();
+    draft.quantity = els.rxQuantity.value.trim();
+    draft.spokenName = spokenNameFromPrescription(draft.colour, draft.purpose, draft.name);
+    draft.spokenDrug = spokenDrug({ name: draft.name });
+    return true;
+  }
+
+  function fillRxStep() {
+    const total = rxWizard.medicines.length;
+    const step = rxWizard.step;
+    const draft = rxWizard.medicines[step];
+    const n = step + 1;
+    els.rxFound.textContent = "We found " + total + " medicine" + (total === 1 ? "" : "s");
+    els.rxPatient.textContent = "For " + DEMO_PRESCRIPTION.patient;
+    els.rxStepTitle.textContent = "Medicine " + n + " of " + total;
+    els.rxDots.replaceChildren();
+    for (let i = 0; i < total; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = "rx-dot" + (i === step ? " active" : i < step ? " done" : "");
+      els.rxDots.appendChild(dot);
+    }
+    els.rxName.value = draft.name || "";
+    els.rxDose.value = draft.dose || "";
+    els.rxPurpose.value = draft.purpose || "";
+    setRxTime(draft.time || "08:00");
+    els.rxInstructions.value = draft.instructions || "";
+    els.rxColour.value = draft.colour || "";
+    els.rxQuantity.value = draft.quantity || "";
+    els.rxBack.disabled = step === 0;
+    els.rxNext.textContent = step === total - 1 ? "Finish" : "Next";
+  }
+
+  function closeRxModal() {
+    if (rxWizard.timer) {
+      clearTimeout(rxWizard.timer);
+      rxWizard.timer = null;
+    }
+    rxWizard.open = false;
+    rxWizard.medicines = [];
+    rxWizard.photoDataUrl = "";
+    rxWizard.step = 0;
+    els.rxModal.hidden = true;
+    els.rxReview.hidden = true;
+    els.rxReading.hidden = false;
+    els.rxThumb.classList.remove("visible");
+    els.rxThumb.removeAttribute("src");
+    if (els.photoInput) els.photoInput.value = "";
+  }
+
+  function savePrescriptionMedicines(drafts, photoDataUrl) {
+    drafts.forEach(function (draft) {
+      const med = prescriptionToMed(draft, photoDataUrl);
+      const idx = state.medicines.findIndex(function (m) {
+        return m.id === med.id || namesMatch(m.name, med.name);
+      });
+      if (idx >= 0) {
+        const oldId = state.medicines[idx].id;
+        if (state.taken[oldId]) delete state.taken[oldId];
+        if (state.taken[med.id]) delete state.taken[med.id];
+        state.medicines[idx] = med;
+      } else {
+        state.medicines.push(med);
+      }
+    });
+    persist();
+  }
+
+  function finishRxWizard() {
+    if (!collectRxStep()) {
+      els.rxForm.reportValidity();
+      return;
+    }
+    const count = rxWizard.medicines.length;
+    savePrescriptionMedicines(rxWizard.medicines, rxWizard.photoDataUrl);
+    closeRxModal();
+    showBanner("All " + count + " medicines added");
+    showScreen("today");
+  }
+
+  function rxNextOrFinish() {
+    if (!collectRxStep()) {
+      els.rxForm.reportValidity();
+      return;
+    }
+    if (rxWizard.step >= rxWizard.medicines.length - 1) {
+      finishRxWizard();
+      return;
+    }
+    rxWizard.step += 1;
+    fillRxStep();
+    els.rxName.focus();
+  }
+
+  function rxBack() {
+    if (rxWizard.step === 0) return;
+    collectRxStep();
+    rxWizard.step -= 1;
+    fillRxStep();
+    els.rxName.focus();
+  }
+
+  function showRxReview() {
+    els.rxReading.hidden = true;
+    els.rxReview.hidden = false;
+    fillRxStep();
+    els.rxName.focus();
+  }
+
+  function openRxModal(dataUrl) {
+    if (rxWizard.timer) clearTimeout(rxWizard.timer);
+    rxWizard.open = true;
+    rxWizard.step = 0;
+    rxWizard.photoDataUrl = dataUrl;
+    rxWizard.medicines = DEMO_PRESCRIPTION.medicines.map(copyDraft);
+    els.rxThumb.src = dataUrl;
+    els.rxThumb.classList.add("visible");
+    els.rxReview.hidden = true;
+    els.rxReading.hidden = false;
+    els.rxModal.hidden = false;
+    els.rxClose.focus();
+    rxWizard.timer = setTimeout(function () {
+      rxWizard.timer = null;
+      if (rxWizard.open) showRxReview();
+    }, 1500);
+  }
+
+  async function handlePrescriptionPhoto(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    try {
+      const dataUrl = await resizeImageToDataUrl(file, 400);
+      openRxModal(dataUrl);
+    } catch (err) {
+      console.warn("Could not use that picture.", err);
+      window.alert("Sorry, I couldn't use that picture. Please try another photo.");
+    }
+  }
+
   function revealMedicineDetails() {
     els.medicineDetails.hidden = false;
     els.manualEntry.hidden = true;
@@ -1198,7 +1552,24 @@
     revealMedicineDetails();
     document.getElementById("med-name").focus();
   });
-  els.photoInput.addEventListener("change", showMedicinePhoto);
+  if (els.photoInput) {
+    els.photoInput.addEventListener("change", handlePrescriptionPhoto);
+  }
+  els.rxClose.addEventListener("click", closeRxModal);
+  els.rxBack.addEventListener("click", rxBack);
+  els.rxNext.addEventListener("click", rxNextOrFinish);
+  els.rxForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    rxNextOrFinish();
+  });
+  els.rxTimeAm.addEventListener("click", function () { setRxTime("08:00"); });
+  els.rxTimePm.addEventListener("click", function () { setRxTime("20:00"); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && rxWizard.open) {
+      event.preventDefault();
+      closeRxModal();
+    }
+  });
 
   els.toggleVoice.addEventListener("click", function () { toggleButton(els.toggleVoice); });
   els.toggleRepeat.addEventListener("click", function () { toggleButton(els.toggleRepeat); });
@@ -1217,6 +1588,72 @@
     });
   }
 
+  function bindFrameScrollbar() {
+    const track = document.createElement("div");
+    track.className = "phone-scrollbar";
+    track.setAttribute("aria-hidden", "true");
+    const thumb = document.createElement("div");
+    thumb.className = "phone-scrollbar-thumb";
+    track.appendChild(thumb);
+    els.phone.appendChild(track);
+
+    function currentScroller() {
+      if (els.rxModal && !els.rxModal.hidden) {
+        if (els.rxForm && els.rxReview && !els.rxReview.hidden) return els.rxForm;
+        return null;
+      }
+      return document.querySelector("#app > .screen:not([hidden])");
+    }
+
+    updateFrameScrollbar = function () {
+      const el = currentScroller();
+      if (!el) {
+        track.classList.remove("visible");
+        return;
+      }
+      const overflow = el.scrollHeight - el.clientHeight;
+      if (overflow <= 1) {
+        track.classList.remove("visible");
+        return;
+      }
+      const phoneRect = els.phone.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const borderTop = parseFloat(getComputedStyle(els.phone).borderTopWidth) || 0;
+      track.style.top = (elRect.top - phoneRect.top - borderTop) + "px";
+      track.style.height = elRect.height + "px";
+      const thumbH = Math.max(28, Math.round((el.clientHeight / el.scrollHeight) * elRect.height));
+      const maxTop = Math.max(0, elRect.height - thumbH);
+      const thumbTop = Math.round((el.scrollTop / overflow) * maxTop);
+      thumb.style.height = thumbH + "px";
+      thumb.style.transform = "translateY(" + thumbTop + "px)";
+      track.classList.add("visible");
+    };
+
+    els.phone.addEventListener("scroll", updateFrameScrollbar, true);
+    window.addEventListener("resize", updateFrameScrollbar);
+    document.addEventListener("click", function () {
+      requestAnimationFrame(updateFrameScrollbar);
+    });
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(function () { updateFrameScrollbar(); });
+      ro.observe(els.phone);
+      Object.keys(els.screens).forEach(function (key) { ro.observe(els.screens[key]); });
+      if (els.rxForm) ro.observe(els.rxForm);
+    }
+    if (window.MutationObserver) {
+      const mo = new MutationObserver(function () {
+        requestAnimationFrame(updateFrameScrollbar);
+      });
+      mo.observe(els.phone, {
+        attributes: true,
+        childList: true,
+        subtree: true,
+        attributeFilter: ["hidden", "class"]
+      });
+    }
+  }
+
+  bindFrameScrollbar();
   load();
   const opening = screenFromHash();
   if (opening === "directions") {

@@ -24,6 +24,7 @@
     <main id="screen-today" class="screen" hidden>
       <h1>Today's pills</h1>
       <p class="sub" id="today-date"></p>
+      <div id="today-banner" class="app-banner" hidden role="status"></div>
       <button type="button" class="btn dark talk-btn" data-action="talk-to-mia">Talk to Mia</button>
       <div id="today-list"></div>
       <p class="reset-wrap"><button type="button" class="reset-link" data-action="reset">Reset demo</button></p>
@@ -85,18 +86,21 @@
     <main id="screen-setup" class="screen" hidden>
       <h1>Setup</h1>
       <p class="sub">Add medicines and reminder times for Margaret.</p>
+      <div id="app-banner" class="app-banner" hidden role="status"></div>
+      <div class="card setup-card">
+        <h2 class="setup-heading" id="setup-upload-heading">Prescription</h2>
+        <div class="photo-box rx-upload-box">
+          <strong>Upload a prescription photo</strong>
+          <p>We'll show the medicines we find, and you can check each one.</p>
+          <div class="photo-actions">
+            <label class="btn" for="prescription-photo-input">Upload prescription photo</label>
+            <input class="file-input" id="prescription-photo-input" type="file" accept="image/*" aria-label="Upload a prescription photo">
+          </div>
+        </div>
+      </div>
       <div class="card setup-card">
         <h2 class="setup-heading" id="setup-form-heading">Add a medicine</h2>
         <form id="setup-form" class="setup-form" autocomplete="off">
-          <div class="photo-box">
-            <strong>Start with a photo</strong>
-            <p>Take a picture of the prescription or medicine packaging.</p>
-            <div class="photo-actions">
-              <label class="btn small" for="medicine-photo-camera">Take photo</label>
-              <input class="file-input" id="medicine-photo-camera" type="file" accept="image/*" capture="environment" aria-label="Take a photo of the prescription or medicine packaging">
-            </div>
-            <img class="photo-preview" id="photo-preview" alt="Selected prescription or medicine package photo preview">
-          </div>
           <button type="button" class="btn outline primary" id="manual-entry">Enter details manually</button>
           <div id="medicine-details" hidden>
             <label class="label" for="med-name">Medicine name</label>
@@ -127,6 +131,54 @@
       </div>
       <p class="reset-wrap"><button type="button" class="reset-link" data-action="reset">Reset demo</button></p>
     </main>
+
+
+    <div id="rx-modal" class="rx-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rx-modal-title">
+      <div class="rx-modal-card">
+        <button type="button" class="rx-close" id="rx-close" aria-label="Close">&times;</button>
+        <h2 class="rx-modal-title" id="rx-modal-title">Prescription</h2>
+        <img class="rx-thumb" id="rx-thumb" alt="Uploaded prescription photo">
+        <div id="rx-reading" class="rx-reading">
+          <div class="rx-spinner" aria-hidden="true"></div>
+          <p>Reading your prescription…</p>
+        </div>
+        <div id="rx-review" hidden>
+          <p class="rx-found" id="rx-found">We found 4 medicines</p>
+          <p class="rx-patient" id="rx-patient">For Margaret Smith</p>
+          <div class="rx-dots" id="rx-dots" aria-hidden="true"></div>
+          <h3 class="rx-step-title" id="rx-step-title">Medicine 1 of 4</h3>
+          <form id="rx-form" class="setup-form" autocomplete="off">
+            <label class="label" for="rx-name">Medicine name</label>
+            <input class="input" id="rx-name" name="name" required placeholder="e.g. Amlodipine 5 mg">
+
+            <label class="label" for="rx-dose">Dose</label>
+            <input class="input" id="rx-dose" name="dose" required placeholder="e.g. 5 mg">
+
+            <label class="label" for="rx-purpose">What it's for</label>
+            <input class="input" id="rx-purpose" name="purpose" placeholder="e.g. blood pressure">
+
+            <span class="label" id="rx-time-label">Time</span>
+            <div class="rx-time-row" role="group" aria-labelledby="rx-time-label">
+              <button type="button" class="btn outline" id="rx-time-am" data-time="08:00" aria-pressed="true">8am</button>
+              <button type="button" class="btn outline" id="rx-time-pm" data-time="20:00" aria-pressed="false">8pm</button>
+            </div>
+
+            <label class="label" for="rx-instructions">Instructions</label>
+            <input class="input" id="rx-instructions" name="instructions" placeholder="e.g. with breakfast">
+
+            <label class="label" for="rx-colour">Pill description</label>
+            <input class="input" id="rx-colour" name="colour" placeholder="e.g. white and blue pill">
+
+            <label class="label" for="rx-quantity">Quantity</label>
+            <input class="input" id="rx-quantity" name="quantity" inputmode="numeric" placeholder="e.g. 28">
+          </form>
+          <div class="rx-actions">
+            <button type="button" class="btn outline" id="rx-back">Back</button>
+            <button type="button" class="btn" id="rx-next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <nav class="nav" id="tab-bar" aria-label="Main">
       <button type="button" class="nav-btn" data-nav="today"><strong>⌂</strong><span>Today</span></button>
