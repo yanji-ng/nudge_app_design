@@ -100,6 +100,10 @@
     doneCard: document.getElementById("done-card"),
     historyList: document.getElementById("history-list"),
     form: document.getElementById("setup-form"),
+    medicineDetails: document.getElementById("medicine-details"),
+    manualEntry: document.getElementById("manual-entry"),
+    photoInput: document.getElementById("medicine-photo-camera"),
+    photoPreview: document.getElementById("photo-preview"),
     toggleVoice: document.getElementById("toggle-voice"),
     toggleRepeat: document.getElementById("toggle-repeat"),
     tabBar: document.getElementById("tab-bar"),
@@ -1083,6 +1087,21 @@
     btn.classList.toggle("on", on);
   }
 
+  function revealMedicineDetails() {
+    els.medicineDetails.hidden = false;
+    els.manualEntry.hidden = true;
+  }
+
+  function resetPhotoPreview() {
+    if (!els.photoPreview || !els.photoInput) return;
+    if (els.photoPreview.src && els.photoPreview.src.startsWith("blob:")) {
+      URL.revokeObjectURL(els.photoPreview.src);
+    }
+    els.photoPreview.classList.remove("visible");
+    els.photoPreview.removeAttribute("src");
+    els.photoInput.value = "";
+  }
+
   function clearForm() {
     els.form.reset();
     document.getElementById("med-dose").value = "1 tablet";
@@ -1091,9 +1110,25 @@
     els.toggleVoice.setAttribute("aria-pressed", "true");
     els.toggleRepeat.classList.add("on");
     els.toggleRepeat.setAttribute("aria-pressed", "true");
+    els.medicineDetails.hidden = true;
+    els.manualEntry.hidden = false;
+    resetPhotoPreview();
+  }
+
+  function showMedicinePhoto(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    if (els.photoPreview.src && els.photoPreview.src.startsWith("blob:")) {
+      URL.revokeObjectURL(els.photoPreview.src);
+    }
+    els.photoPreview.src = URL.createObjectURL(file);
+    els.photoPreview.classList.add("visible");
+    revealMedicineDetails();
+    document.getElementById("med-name").focus();
   }
 
   function saveMedicine() {
+    if (els.medicineDetails.hidden) return false;
     const name = document.getElementById("med-name").value.trim();
     const dose = document.getElementById("med-dose").value.trim();
     const colour = document.getElementById("med-colour").value.trim();
@@ -1158,6 +1193,12 @@
       showScreen("today");
     }
   });
+
+  els.manualEntry.addEventListener("click", function () {
+    revealMedicineDetails();
+    document.getElementById("med-name").focus();
+  });
+  els.photoInput.addEventListener("change", showMedicinePhoto);
 
   els.toggleVoice.addEventListener("click", function () { toggleButton(els.toggleVoice); });
   els.toggleRepeat.addEventListener("click", function () { toggleButton(els.toggleRepeat); });
