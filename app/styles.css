@@ -948,3 +948,102 @@ button { cursor: pointer; font-family: inherit; }
   border-radius: 8px;
   min-height: 28px;
 }
+
+
+/* Language picker and translated UI */
+.lang-card .setup-heading { margin-bottom: 10px; }
+
+.lang-card select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--white);
+  background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.toggle:after { content: var(--toggle-off, "OFF"); }
+.toggle.on:after { content: var(--toggle-on, "ON"); }
+
+.nav-btn span {
+  text-align: center;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#app[lang="zh-CN"] {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+#app[lang="hi"] {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Kohinoor Devanagari", -apple-system, "Segoe UI", sans-serif;
+}
+
+#app[lang="ar"] {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Arabic Typesetting", "Segoe UI", Tahoma, sans-serif;
+}
+
+#app[lang="ar"] .toggle,
+#app[lang="hi"] .toggle {
+  width: 62px;
+}
+
+/* RTL: apply direction to the phone frame only */
+#app[dir="rtl"] .lang-card select.input {
+  padding-right: 12px;
+  padding-left: 40px;
+  background-position: 14px 50%, 20px 50%;
+}
+
+#app[dir="rtl"] .time {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+#app[dir="rtl"] .taken-flag {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+#app[dir="rtl"] .warning {
+  border-left: 0;
+  border-right: 4px solid var(--amber);
+}
+
+#app[dir="rtl"] .directions {
+  text-align: right;
+}
+
+#app[dir="rtl"] .directions ol {
+  padding-left: 0;
+  padding-right: 1.25em;
+}
+
+#app[dir="rtl"] .rx-modal-title {
+  margin: 0 0 4px 44px;
+}
+
+#app[dir="rtl"] .rx-close {
+  right: auto;
+  left: 8px;
+}
+
+#app[dir="rtl"] .phone-scrollbar {
+  right: auto;
+  left: 5px;
+}
+
+#app[dir="rtl"] .toggle:after {
+  left: auto;
+  right: 2px;
+}
+
+#app[dir="rtl"] .toggle.on:after {
+  right: auto;
+  left: 2px;
+}
