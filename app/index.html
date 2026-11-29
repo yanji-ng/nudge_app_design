@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steady</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="phone" id="app">
+    <div class="status-bar">
+      <span id="clock">9:41</span>
+      <span class="status-icons" aria-hidden="true">●●●　▰</span>
+    </div>
+
+    <header class="top" id="top-bar">
+      <div class="brand"><i class="logo" aria-hidden="true"></i> Steady</div>
+      <span class="small" id="top-right">Margaret</span>
+    </header>
+
+    <main id="screen-today" class="screen" hidden>
+      <h1>Today's pills</h1>
+      <p class="sub" id="today-date"></p>
+      <button type="button" class="btn dark talk-btn" data-action="talk-to-mia">Talk to Mia</button>
+      <div id="today-list"></div>
+      <p class="reset-wrap"><button type="button" class="reset-link" data-action="reset">Reset demo</button></p>
+    </main>
+
+    <main id="screen-reminder" class="screen" hidden>
+      <div class="center">
+        <div class="avatar-wrap" id="avatar-wrap">
+          <video id="persona-video" autoplay playsinline></video>
+          <div class="voice-fallback" id="voice-fallback" aria-hidden="true">◖))</div>
+          <div class="avatar-loading" id="avatar-loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Connecting to Mia…</p>
+          </div>
+        </div>
+        <div class="small caps" id="reminder-period">Morning medicine</div>
+        <p class="prompt" id="reminder-question">Have you taken your medicine?</p>
+        <p class="sub" id="reminder-detail"></p>
+      </div>
+      <div id="directions-box" class="directions" hidden>
+        <p class="directions-heading" id="directions-heading">Let's take it now</p>
+        <ol id="directions-steps"></ol>
+      </div>
+      <div id="carer-notice" class="callout notice" hidden>
+        <b>Carer notified</b><br>This is only a demo message. In a real app, Margaret's family would be told she was not sure about this dose.
+      </div>
+      <div class="callout" id="reminder-status">The reminder is being read aloud.</div>
+      <div id="reminder-actions">
+        <button type="button" class="btn" data-action="yes">Yes, I took it</button>
+        <button type="button" class="btn secondary" data-action="not-yet">Not yet</button>
+        <button type="button" class="btn pale" data-action="unsure">I'm not sure</button>
+        <p class="hint center">You can also say “yes”, “not yet”, or “I'm not sure” out loud.</p>
+      </div>
+      <div id="reminder-taken-now" hidden>
+        <button type="button" class="btn" data-action="taken-now">I've taken it now</button>
+      </div>
+      <div id="reminder-chat-actions" hidden>
+        <button type="button" class="btn dark" data-action="back-today">Back to today's pills</button>
+      </div>
+    </main>
+
+    <main id="screen-done" class="screen" hidden>
+      <div class="tick" aria-hidden="true">✓</div>
+      <div class="center">
+        <h1>All done, <span id="done-name">Margaret</span></h1>
+        <p class="sub" id="done-detail"></p>
+      </div>
+      <div class="callout center" id="done-callout"></div>
+      <div class="card" id="done-card"></div>
+      <p class="hint center">This dose is marked as taken. Do not take another.</p>
+      <button type="button" class="btn dark" data-action="back-today">Back to today's pills</button>
+    </main>
+
+    <main id="screen-history" class="screen" hidden>
+      <h1>History</h1>
+      <p class="sub">Doses taken today.</p>
+      <div id="history-list"></div>
+    </main>
+
+    <main id="screen-setup" class="screen" hidden>
+      <h1>Add a medicine</h1>
+      <p class="sub">Add the details from the medicine label.</p>
+      <form id="setup-form" autocomplete="off">
+        <label class="label" for="med-name">Medicine name</label>
+        <input class="input" id="med-name" name="name" required placeholder="e.g. Amlodipine 5 mg">
+
+        <label class="label" for="med-dose">Dose</label>
+        <input class="input" id="med-dose" name="dose" required placeholder="1 tablet" value="1 tablet">
+
+        <label class="label" for="med-colour">Colour or description</label>
+        <input class="input" id="med-colour" name="colour" required placeholder="White and blue">
+
+        <label class="label" for="med-time">Reminder time</label>
+        <input class="input" id="med-time" name="time" type="time" required value="08:00">
+
+        <div class="setting">
+          <span>Read reminder aloud</span>
+          <button type="button" class="toggle on" id="toggle-voice" aria-pressed="true" aria-label="Read reminder aloud">ON</button>
+        </div>
+        <div class="setting">
+          <span>Repeat every day</span>
+          <button type="button" class="toggle on" id="toggle-repeat" aria-pressed="true" aria-label="Repeat every day">ON</button>
+        </div>
+        <p class="hint">Check medicine names and doses against the prescription.</p>
+        <button type="submit" class="btn">Save medicine</button>
+        <button type="button" class="btn secondary slim" data-action="add-another">Add another medicine</button>
+      </form>
+      <p class="reset-wrap"><button type="button" class="reset-link" data-action="reset">Reset demo</button></p>
+    </main>
+
+    <nav class="nav" id="tab-bar" aria-label="Main">
+      <button type="button" class="nav-btn" data-nav="today"><strong>⌂</strong><span>Today</span></button>
+      <button type="button" class="nav-btn" data-nav="history"><strong>◷</strong><span>History</span></button>
+      <button type="button" class="nav-btn" data-nav="setup"><strong>⚙</strong><span>Settings</span></button>
+    </nav>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
