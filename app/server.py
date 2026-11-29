@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local demo server for Steady.
+"""Local demo server for NUDGE.
 
 Serves the files in this folder and exchanges your Anam API key
 for a short-lived session token. The API key never goes to the browser.
@@ -182,7 +182,7 @@ def main() -> None:
 
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print(flush=True)
-    print("Steady is running.", flush=True)
+    print("NUDGE is running.", flush=True)
     print("Open this in Chrome:  http://localhost:8000", flush=True)
     if has_key and has_persona:
         print("Anam: API key and persona ID found.", flush=True)

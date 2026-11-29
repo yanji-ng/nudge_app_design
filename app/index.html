@@ -2,8 +2,9 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Steady</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1D3557">
+  <title>NUDGE — Medicine reminders</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,9 +14,11 @@
       <span class="status-icons" aria-hidden="true">●●●　▰</span>
     </div>
 
-    <header class="top" id="top-bar">
-      <div class="brand"><i class="logo" aria-hidden="true"></i> Steady</div>
-      <span class="small" id="top-right">Margaret</span>
+    <header class="header" id="top-bar">
+      <div class="brand">
+        <img src="nudge-logo.svg" width="150" height="40" alt="NUDGE">
+      </div>
+      <div id="top-right" class="profile">Margaret ▾</div>
     </header>
 
     <main id="screen-today" class="screen" hidden>
@@ -63,58 +66,72 @@
     </main>
 
     <main id="screen-done" class="screen" hidden>
-      <div class="tick" aria-hidden="true">✓</div>
+      <div class="checkmark" aria-hidden="true">✓</div>
       <div class="center">
-        <h1>All done, <span id="done-name">Margaret</span></h1>
+        <h1>Dose taken</h1>
         <p class="sub" id="done-detail"></p>
       </div>
-      <div class="callout center" id="done-callout"></div>
-      <div class="card" id="done-card"></div>
-      <p class="hint center">This dose is marked as taken. Do not take another.</p>
-      <button type="button" class="btn dark" data-action="back-today">Back to today's pills</button>
+      <div class="warning" id="done-callout"></div>
+      <div class="card" id="done-card" hidden aria-hidden="true"></div>
+      <button type="button" class="btn navy" data-action="back-today">Back to today's pills</button>
     </main>
 
     <main id="screen-history" class="screen" hidden>
-      <h1>History</h1>
-      <p class="sub">Doses taken today.</p>
+      <h1>Recent doses</h1>
+      <p class="sub">A simple record of doses marked taken on this device.</p>
       <div id="history-list"></div>
     </main>
 
     <main id="screen-setup" class="screen" hidden>
-      <h1>Add a medicine</h1>
-      <p class="sub">Add the details from the medicine label.</p>
-      <form id="setup-form" autocomplete="off">
-        <label class="label" for="med-name">Medicine name</label>
-        <input class="input" id="med-name" name="name" required placeholder="e.g. Amlodipine 5 mg">
+      <h1>Setup</h1>
+      <p class="sub">Add medicines and reminder times for Margaret.</p>
+      <div class="card setup-card">
+        <h2 class="setup-heading" id="setup-form-heading">Add a medicine</h2>
+        <form id="setup-form" class="setup-form" autocomplete="off">
+          <div class="photo-box">
+            <strong>Start with a photo</strong>
+            <p>Take a picture of the prescription or medicine packaging.</p>
+            <div class="photo-actions">
+              <label class="btn small" for="medicine-photo-camera">Take photo</label>
+              <input class="file-input" id="medicine-photo-camera" type="file" accept="image/*" capture="environment" aria-label="Take a photo of the prescription or medicine packaging">
+            </div>
+            <img class="photo-preview" id="photo-preview" alt="Selected prescription or medicine package photo preview">
+          </div>
+          <button type="button" class="btn outline primary" id="manual-entry">Enter details manually</button>
+          <div id="medicine-details" hidden>
+            <label class="label" for="med-name">Medicine name</label>
+            <input class="input" id="med-name" name="name" required placeholder="e.g. Amlodipine 5 mg">
 
-        <label class="label" for="med-dose">Dose</label>
-        <input class="input" id="med-dose" name="dose" required placeholder="1 tablet" value="1 tablet">
+            <label class="label" for="med-dose">Dose</label>
+            <input class="input" id="med-dose" name="dose" required placeholder="1 tablet" value="1 tablet">
 
-        <label class="label" for="med-colour">Colour or description</label>
-        <input class="input" id="med-colour" name="colour" required placeholder="White and blue">
+            <label class="label" for="med-colour">Colour or description</label>
+            <input class="input" id="med-colour" name="colour" required placeholder="White and blue">
 
-        <label class="label" for="med-time">Reminder time</label>
-        <input class="input" id="med-time" name="time" type="time" required value="08:00">
+            <label class="label" for="med-time">Reminder time</label>
+            <input class="input" id="med-time" name="time" type="time" required value="08:00">
 
-        <div class="setting">
-          <span>Read reminder aloud</span>
-          <button type="button" class="toggle on" id="toggle-voice" aria-pressed="true" aria-label="Read reminder aloud">ON</button>
-        </div>
-        <div class="setting">
-          <span>Repeat every day</span>
-          <button type="button" class="toggle on" id="toggle-repeat" aria-pressed="true" aria-label="Repeat every day">ON</button>
-        </div>
-        <p class="hint">Check medicine names and doses against the prescription.</p>
-        <button type="submit" class="btn">Save medicine</button>
-        <button type="button" class="btn secondary slim" data-action="add-another">Add another medicine</button>
-      </form>
+            <div class="setting">
+              <span>Read reminder aloud</span>
+              <button type="button" class="toggle on" id="toggle-voice" aria-pressed="true" aria-label="Read reminder aloud">ON</button>
+            </div>
+            <div class="setting">
+              <span>Repeat every day</span>
+              <button type="button" class="toggle on" id="toggle-repeat" aria-pressed="true" aria-label="Repeat every day">ON</button>
+            </div>
+            <p class="notice">Enter the medicine and dose exactly as shown on the prescription label.</p>
+            <button type="submit" class="btn">Save medicine</button>
+            <button type="button" class="btn secondary slim" data-action="add-another">Add another medicine</button>
+          </div>
+        </form>
+      </div>
       <p class="reset-wrap"><button type="button" class="reset-link" data-action="reset">Reset demo</button></p>
     </main>
 
     <nav class="nav" id="tab-bar" aria-label="Main">
       <button type="button" class="nav-btn" data-nav="today"><strong>⌂</strong><span>Today</span></button>
       <button type="button" class="nav-btn" data-nav="history"><strong>◷</strong><span>History</span></button>
-      <button type="button" class="nav-btn" data-nav="setup"><strong>⚙</strong><span>Settings</span></button>
+      <button type="button" class="nav-btn" data-nav="setup"><strong>⚙</strong><span>Setup</span></button>
     </nav>
   </div>
 
