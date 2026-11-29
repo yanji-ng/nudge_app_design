@@ -1,4 +1,4 @@
-/* Steady demo app. All medicine data stays in this browser (localStorage). */
+/* NUDGE demo app. All medicine data stays in this browser (localStorage). */
 (function () {
   "use strict";
 
@@ -95,7 +95,6 @@
     directionsHeading: document.getElementById("directions-heading"),
     directionsSteps: document.getElementById("directions-steps"),
     carerNotice: document.getElementById("carer-notice"),
-    doneName: document.getElementById("done-name"),
     doneDetail: document.getElementById("done-detail"),
     doneCallout: document.getElementById("done-callout"),
     doneCard: document.getElementById("done-card"),
@@ -327,14 +326,16 @@
   function setTop(text, isButton, onClick) {
     els.topRight.replaceChildren();
     if (isButton) {
+      els.topRight.className = "top-right";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "top-action";
+      btn.className = "btn outline small top-action";
       btn.textContent = text;
       btn.addEventListener("click", onClick);
       els.topRight.appendChild(btn);
     } else {
-      els.topRight.textContent = text;
+      els.topRight.className = "profile";
+      els.topRight.textContent = text === PATIENT_NAME ? text + " ▾" : text;
     }
   }
 
@@ -410,7 +411,7 @@
     if (!times.length && !takenRows.length) {
       const empty = document.createElement("p");
       empty.className = "empty";
-      empty.textContent = "No medicines yet. Use Settings to add one.";
+      empty.textContent = "No medicines added yet. Ask your family member to add them in Setup.";
       list.appendChild(empty);
       return;
     }
@@ -456,7 +457,7 @@
     const bits = [];
     if (opts.action === "taken") {
       bits.push(med.dose);
-      bits.push(formatTakenAt(state.taken[med.id]));
+      if (med.detail) bits.push(med.detail);
     } else {
       if (med.colour) bits.push(med.colour);
       bits.push(med.dose);
@@ -466,15 +467,20 @@
     info.appendChild(name);
     info.appendChild(detail);
 
+    const status = document.createElement("div");
+    if (opts.action === "taken") {
+      status.className = "status taken";
+      status.textContent = "✓ TAKEN · " + formatTakenAt(state.taken[med.id]);
+    } else {
+      status.className = "status";
+      status.textContent = "○ NOT TAKEN";
+    }
+    info.appendChild(status);
+
     row.appendChild(icon);
     row.appendChild(info);
 
-    if (opts.action === "taken") {
-      const flag = document.createElement("div");
-      flag.className = "taken-flag";
-      flag.textContent = "✓ TAKEN";
-      row.appendChild(flag);
-    } else {
+    if (opts.action !== "taken") {
       const time = document.createElement("div");
       time.className = "time";
       time.textContent = formatTime(med.time, false);
@@ -486,8 +492,8 @@
     if (opts.action === "take") {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn slim";
-      btn.textContent = "○  Take now";
+      btn.className = "btn primary";
+      btn.textContent = "Take now";
       btn.addEventListener("click", function () {
         showScreen("reminder", { medicineId: med.id });
       });
@@ -1006,21 +1012,10 @@
       return;
     }
     const takenAt = formatTakenAt(state.taken[med.id]);
-    els.doneName.textContent = PATIENT_NAME;
-    els.doneDetail.textContent = med.name + " · " + med.dose + (med.spokenName ? " · " + med.spokenName : "");
-
-    const next = nextUntaken(med.id);
-    let nextLine = "You're all set for today.";
-    if (next) {
-      nextLine = "You're all set until " + formatTime(next.time, true) + ".";
-    }
+    els.doneDetail.textContent = med.name + " · " + med.dose + " · " + takenAt;
 
     els.doneCallout.innerHTML =
-      "<b>✓ DOSE TAKEN</b><br>Recorded at " +
-      escapeHtml(takenAt) +
-      "<br><b>" +
-      escapeHtml(nextLine) +
-      "</b>";
+      "<strong>✓ DOSE TAKEN</strong><br>This dose is recorded. Do not take another.";
 
     els.doneCard.replaceChildren();
     const row = document.createElement("div");
