@@ -484,6 +484,7 @@ button { cursor: pointer; font-family: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   background: #1a2838;
   display: none;
 }
@@ -1046,4 +1047,117 @@ button { cursor: pointer; font-family: inherit; }
 #app[dir="rtl"] .toggle.on:after {
   right: auto;
   left: 2px;
+}
+
+
+/* Reminder screen: keep the question and all 3 answer buttons in view
+   without scrolling. Shrink spacing first, then scale Mia uniformly
+   (aspect-ratio preserved, never stretched). */
+#screen-reminder.screen {
+  display: flex;
+  flex-direction: column;
+}
+
+#screen-reminder.screen[hidden] {
+  display: none;
+}
+
+#screen-reminder .center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+#screen-reminder .avatar-wrap {
+  width: 100%;
+  height: 220px;
+  flex: 0 0 auto;
+  margin: 4px auto 12px;
+}
+
+#screen-reminder .avatar-wrap.compact {
+  height: 160px;
+}
+
+#screen-reminder .avatar-wrap img,
+#screen-reminder #persona-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+#screen-reminder #reminder-period,
+#screen-reminder .prompt,
+#screen-reminder .sub {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+#screen-reminder .prompt {
+  font-size: clamp(16px, 2.6vh, 20px);
+  margin: clamp(4px, 1%, 10px) 0 clamp(2px, 0.6%, 6px);
+}
+
+#screen-reminder .sub {
+  margin: 0 0 clamp(4px, 0.8%, 10px);
+}
+
+#screen-reminder #reminder-status {
+  flex: 0 1 auto;
+  min-height: 3.2em;
+  max-height: 6.75em;
+  overflow-y: auto;
+  margin: clamp(6px, 1%, 10px) 0;
+  padding: 10px 14px;
+}
+
+#screen-reminder #directions-box,
+#screen-reminder #carer-notice {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#screen-reminder #reminder-actions,
+#screen-reminder #reminder-taken-now,
+#screen-reminder #reminder-chat-actions {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+#screen-reminder #reminder-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 3 smaller answer buttons side by side on one line */
+#screen-reminder #reminder-actions .btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin-top: 0;
+  padding: 10px 6px;
+  min-height: 48px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+#screen-reminder #reminder-actions .hint {
+  flex: 1 0 100%;
+  margin: 6px 2px 0;
+}
+
+/* Short windows only: shrink Mia a little (same shape) so nothing overlaps */
+@media (max-height: 780px) {
+  #screen-reminder .avatar-wrap { height: clamp(130px, 24vh, 220px); }
+  #screen-reminder .avatar-wrap.compact { height: clamp(110px, 18vh, 160px); }
+  #screen-reminder #reminder-status { max-height: 4.6em; min-height: 4.2em; flex-shrink: 0; }
+  #screen-reminder #reminder-actions .hint { font-size: 13px; margin-top: 4px; }
+  #screen-reminder .avatar-wrap { margin: 2px auto 8px; }
 }

@@ -1,11 +1,533 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUDGE — iOS wireframes</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUDGE — iOS wireframes</title>
 <style>
-:root{--navy:#1D3557;--amber:#E69F00;--sand:#F4F1EA;--ink:#1F2933;--line:#d8d2c7;--green:#246b49}*{box-sizing:border-box}body{margin:0;background:#e8e5de;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{max-width:1200px;margin:auto;padding:32px 25px 18px}h1{font-size:32px;color:var(--navy);margin:0}.title-logo{width:230px;height:auto;display:block}.brand-logo{width:125px;height:auto;display:block}header p{color:#46525d;margin:7px 0}.screens{max-width:1200px;margin:auto;padding:12px 25px 50px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.screen-title{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#46525d;margin:0 0 9px 8px}.phone{height:680px;border:8px solid #34424d;border-radius:34px;background:var(--sand);overflow:hidden;position:relative;padding:0 16px 58px;box-shadow:0 12px 30px #26364220}.statusbar{height:28px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-weight:850;font-size:18px;margin:7px 0 20px}.mark{width:27px;height:27px;border-radius:50% 50% 9px 50%;background:linear-gradient(135deg,var(--navy) 50%,var(--amber) 50%);transform:rotate(-35deg)}h2{font-size:25px;line-height:1.12;color:var(--navy);margin:8px 0 5px}.sub{font-size:13px;color:#46525d;margin:0 0 16px}.group{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#46525d;margin:19px 0 7px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0}.pill{width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--navy) 50%,var(--amber) 50%);transform:rotate(-35deg);border:1px solid var(--navy)}.striped{background:repeating-linear-gradient(135deg,#fff 0 5px,#c9c1b3 5px 8px)}.row{display:flex;align-items:center;gap:11px}.name{font-weight:800;font-size:15px}.meta{font-size:12px;color:#46525d;margin-top:3px}.time{margin-left:auto;text-align:right;color:var(--navy);font-weight:800;font-size:13px}.state{font-size:11px;font-weight:800;color:#46525d;margin-top:3px}.taken{color:var(--green)}.button{display:block;text-align:center;background:var(--amber);color:var(--ink);font-weight:800;border-radius:12px;padding:12px;margin-top:12px;font-size:15px}.outline{background:#fff;border:2px solid var(--navy);color:var(--navy)}.nav{position:absolute;bottom:0;left:0;right:0;height:53px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#46525d}.nav b{color:var(--navy)}.prompt{text-align:center;font-size:23px;line-height:1.2;font-weight:850;color:var(--navy);margin:22px 0 10px}.speaker{height:84px;width:84px;border-radius:50%;border:3px solid var(--navy);background:#fff;display:grid;place-items:center;margin:22px auto 12px;color:var(--navy);font-size:32px}.note{padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13px;margin:17px 0}.check{width:96px;height:96px;border:4px solid var(--green);background:#e4f1e8;color:var(--green);display:grid;place-items:center;border-radius:50%;font-size:54px;margin:36px auto 18px}.center{text-align:center}.photo{border:2px dashed #82909b;background:#fff;border-radius:14px;padding:13px;text-align:center;margin:12px 0}.photo strong{color:var(--navy);font-size:14px}.photo p{font-size:11px;color:#46525d;margin:7px 0 10px}.field{margin:12px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:4px}.input{border:1px solid #929ba2;border-radius:9px;background:white;padding:10px;font-size:12px;color:#46525d}.small{font-size:12px!important;padding:9px!important}.setting{display:flex;justify-content:space-between;padding:9px 0;font-size:12px;font-weight:700}@media(max-width:950px){.screens{grid-template-columns:repeat(2,minmax(230px,1fr));max-width:650px}}@media(max-width:560px){.screens{grid-template-columns:1fr;max-width:330px;padding:10px}.phone{height:650px}}
-</style></head><body><header><img class="title-logo" src="../nudge-logo.svg" alt="NUDGE"><p>iOS wireframes · high contrast navy, amber, sand, and charcoal · labels and symbols carry meaning beyond colour</p></header>
+:root{--navy:#1D3557;--amber:#E69F00;--sand:#F4F1EA;--ink:#1F2933;--line:#d8d2c7;--green:#246b49}
+*{box-sizing:border-box}
+body{margin:0;background:#e8e5de;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{max-width:1200px;margin:auto;padding:32px 25px 18px}
+h1{font-size:32px;color:var(--navy);margin:0}
+.title-logo{width:230px;height:auto;display:block}
+.brand-logo{width:125px;height:auto;display:block}
+header p{color:#46525d;margin:7px 0}
+.names{font-size:14px;max-width:820px}
+.screens{max-width:1200px;margin:auto;padding:12px 25px 50px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.chapter{grid-column:1/-1;margin:10px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.band:first-child .chapter{border-top:0;margin-top:0;padding-top:0}
+.chapter h3{margin:0;font-size:15px;color:var(--navy)}
+.chapter p{margin:4px 0 0;font-size:13px;color:#46525d}
+.band{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:950px){.band{grid-template-columns:repeat(2,minmax(230px,1fr))}}
+@media(max-width:560px){.band{grid-template-columns:1fr}}
+.screen-title{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#46525d;margin:0 0 9px 8px}
+.phone{height:680px;border:8px solid #34424d;border-radius:34px;background:var(--sand);overflow:hidden;position:relative;padding:0 0 53px;box-shadow:0 12px 30px #26364220;display:flex;flex-direction:column}
+.statusbar{height:28px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center;padding:0 16px;flex:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;margin:4px 0 8px;flex:none}
+.brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-weight:850;font-size:18px}
+.profile{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;color:var(--navy);font-weight:700;font-size:12px;white-space:nowrap}
+.cancel{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:5px 10px;font-weight:800;font-size:12px}
+.body{flex:1;min-height:0;overflow:hidden;padding:0 16px 10px;position:relative}
+h2{font-size:25px;line-height:1.12;color:var(--navy);margin:8px 0 5px}
+.sub{font-size:13px;color:#46525d;margin:0 0 16px}
+.group{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#46525d;margin:16px 0 7px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0}
+.pill{width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--navy) 50%,var(--amber) 50%);transform:rotate(-35deg);border:1px solid var(--navy)}
+.striped{background:repeating-linear-gradient(135deg,#fff 0 5px,#c9c1b3 5px 8px);border:2px solid var(--navy)}
+.whiteblue{background:linear-gradient(135deg,#fff 50%,#3a7bd5 50%);border:2px solid var(--navy)}
+.row{display:flex;align-items:center;gap:11px}
+.name{font-weight:800;font-size:15px}
+.meta{font-size:12px;color:#46525d;margin-top:3px}
+.time{margin-left:auto;text-align:right;color:var(--navy);font-weight:800;font-size:13px;flex:none}
+.state{font-size:11px;font-weight:800;color:#46525d;margin-top:3px}
+.taken{color:var(--green)}
+.button{display:block;text-align:center;background:var(--amber);color:var(--ink);font-weight:800;border-radius:12px;padding:12px;margin-top:12px;font-size:15px}
+.outline{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.dark{background:var(--navy);color:#fff}
+.pale{background:var(--sand);border:2px solid var(--navy);color:var(--navy)}
+.disabled{opacity:.55}
+.nav{position:absolute;bottom:0;left:0;right:0;height:53px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:#46525d;z-index:6}
+.nav b{color:var(--navy)}
+.prompt{text-align:center;font-size:22px;line-height:1.2;font-weight:850;color:var(--navy);margin:12px 0 8px}
+.avatar{height:112px;border-radius:18px;border:3px solid var(--navy);background:#fff;display:grid;place-items:center;margin:2px 0 8px;color:var(--navy);font-size:36px}
+.avatar.compact{height:54px;font-size:24px}
+.note{padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13px;margin:12px 0}
+.notice-box{padding:13px;border:1px solid var(--navy);border-radius:14px;background:#e8eef5;font-size:13px;margin:12px 0;line-height:1.4}
+.check{width:96px;height:96px;border:4px solid var(--green);background:#e4f1e8;color:var(--green);display:grid;place-items:center;border-radius:50%;font-size:54px;margin:36px auto 18px}
+.center{text-align:center}
+.photo{border:2px dashed #82909b;background:#fff;border-radius:14px;padding:13px;text-align:center;margin:12px 0}
+.photo strong{color:var(--navy);font-size:14px}
+.photo p{font-size:11px;color:#46525d;margin:7px 0 10px}
+.field{margin:10px 0}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:4px}
+.input{border:1px solid #929ba2;border-radius:9px;background:white;padding:10px;font-size:12px;color:#46525d}
+.setting{display:flex;justify-content:space-between;padding:9px 0;font-size:12px;font-weight:700;border-bottom:1px solid var(--line)}
+.empty-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 16px 22px;text-align:center;margin:8px 0}
+.empty-box .title{font-size:20px;font-weight:800;color:var(--navy);margin:0 0 8px}
+.empty-box p{font-size:13px;color:#46525d;margin:0 0 16px;line-height:1.4}
+.reset{display:block;text-align:center;margin:16px 0 4px;font-size:12px;color:#46525d;text-decoration:underline}
+.select{border:1px solid #929ba2;border-radius:9px;background:#fff;padding:10px 12px;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.select:after{content:"";width:0;height:0;border:5px solid transparent;border-top-color:var(--navy);margin-top:5px;margin-left:8px}
+.options{border:1px solid #929ba2;border-radius:9px;background:#fff;margin-top:4px;overflow:hidden;font-size:13px}
+.options div{padding:8px 12px;border-top:1px solid var(--line)}
+.options div:first-child{border-top:0}
+.options .on{font-weight:800;background:#e8eef5;color:var(--navy)}
+.heading{font-size:16px;font-weight:800;color:var(--navy);margin:0 0 8px}
+.sb{position:absolute;right:5px;width:6px;background:#e6e1d7;border-radius:8px;z-index:4;pointer-events:none}
+.sb i{position:absolute;left:0;right:0;background:var(--navy);border-radius:8px;width:100%}
+.times{display:flex;gap:8px}
+.times .button{flex:1;margin-top:0;padding:9px}
+.times .on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modal-bg{position:absolute;inset:0;background:#1d355799;z-index:5;display:flex;padding:10px 10px 62px}
+.modal-bg.mid{align-items:center}
+.modal-bg.bottom{align-items:stretch}
+.modal{background:var(--sand);border-radius:18px;padding:14px;width:100%;position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.modal.tall{height:100%}
+.rx-close{position:absolute;top:6px;right:10px;font-size:22px;color:#46525d;line-height:1}
+.rx-title{font-size:20px;font-weight:800;color:var(--navy);margin:0 28px 8px 0}
+.rx-thumb{height:64px;border:2px dashed #82909b;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:11px;color:#46525d;margin:0 0 10px}
+.dots{display:flex;gap:6px;align-items:center;margin:8px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:#d8d2c7;display:block}
+.dots i.on{width:11px;height:11px;background:var(--navy)}
+.dots i.done{background:var(--amber)}
+.rx-form{flex:1;min-height:0;overflow:hidden}
+.rx-actions{display:flex;gap:8px;margin:8px -14px -14px;padding:8px 14px 12px;border-top:1px solid var(--line);background:var(--sand);flex:none}
+.rx-actions .button{flex:1;margin-top:0}
+.found{font-size:13px;color:#46525d;margin:0}
+.spin{width:28px;height:28px;border:3px solid #d8d2c7;border-top-color:var(--amber);border-radius:50%;margin:18px auto 10px}
+.dirs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:11px;margin:8px 0}
+.dirs b{display:block;color:var(--navy);margin-bottom:6px}
+.dirs ol{margin:0;padding-left:1.2em}
+.dirs li{margin:0 0 5px}
+.warn{font-size:13px;padding:12px 14px;border-left:4px solid var(--amber);background:#fff;margin:14px 0;text-align:center}
+@media(max-width:950px){.screens{grid-template-columns:repeat(2,minmax(230px,1fr));max-width:650px}}
+@media(max-width:560px){.screens{grid-template-columns:1fr;max-width:330px;padding:10px}.phone{height:650px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="title-logo" src="../app/nudge-logo.svg" alt="NUDGE">
+  <p>iOS wireframes · high contrast navy, amber, sand, and charcoal · labels and symbols carry meaning beyond colour</p>
+  <p class="names">The name in the top right changes with the language: Margaret (English), 美玲 (Chinese), Carmen (Spanish), Margot (French), فاطمة (Arabic) and सरला (Hindi).</p>
+</header>
 <main class="screens">
-<section><h2 class="screen-title">01 · Today</h2><div class="phone"><div class="statusbar"><span>9:41</span><span>●●● ▰</span></div><div class="brand"><img class="brand-logo" src="../nudge-logo.svg" alt="NUDGE"></div><h2>Today's pills</h2><p class="sub">Sunday, 29 November</p><div class="group">Morning</div><div class="card"><div class="row"><i class="pill"></i><div><div class="name">Amitriptyline 10mg</div><div class="meta">1 tablet · With breakfast</div><div class="state">○ NOT TAKEN</div></div><div class="time">8:00 am</div></div><div class="button">Take now</div></div><div class="group">Afternoon</div><div class="card"><div class="row"><i class="pill striped"></i><div><div class="name">Magnesium</div><div class="meta">1 tablet</div><div class="state">◷ NOT DUE YET</div></div><div class="time">1:00 pm</div></div></div><div class="group">Evening</div><div class="card"><div class="row"><i class="pill striped"></i><div><div class="name">Vitamin D</div><div class="meta">1 tablet</div><div class="state taken">✓ TAKEN</div></div><div class="time">7:00 pm</div></div></div><div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div></div></section>
-<section><h2 class="screen-title">02 · Reminder</h2><div class="phone"><div class="statusbar"><span>9:41</span><span>●●● ▰</span></div><div class="brand"><img class="brand-logo" src="../nudge-logo.svg" alt="NUDGE"></div><div class="speaker">◖))</div><p class="group center">Medicine reminder</p><div class="prompt">Have you taken your<br>Amitriptyline 10mg?</div><p class="sub center">1 tablet · With breakfast · due 8:00 am</p><div class="note">🔊 The reminder is read aloud:<br><b>“Have you taken your Amitriptyline 10mg?”</b></div><div class="button">✓　Yes, I took it</div><div class="button outline">◷　Not yet</div><p class="sub center" style="margin-top:12px">You can also say “yes” out loud.</p><div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div></div></section>
-<section><h2 class="screen-title">03 · Taken</h2><div class="phone"><div class="statusbar"><span>9:41</span><span>●●● ▰</span></div><div class="brand"><img class="brand-logo" src="../nudge-logo.svg" alt="NUDGE"></div><div class="check">✓</div><div class="center"><h2>Dose taken</h2><p class="sub">Amitriptyline 10mg · 1 tablet</p></div><div class="note center"><b>✓ DOSE TAKEN</b><br>Recorded at 8:04 am<br><br>This dose is recorded.<br><b>Do not take another.</b></div><div class="button" style="background:var(--navy);color:#fff">Back to today's pills</div><div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div></div></section>
-<section><h2 class="screen-title">04 · Setup · Start</h2><div class="phone"><div class="statusbar"><span>9:41</span><span>●●● ▰</span></div><div class="brand"><img class="brand-logo" src="../nudge-logo.svg" alt="NUDGE"></div><h2>Add a medicine</h2><p class="sub">Take a photo to get started.</p><div class="photo"><strong>Take a picture</strong><p>Photograph the prescription or medicine packaging.</p><div class="button">Take photo</div></div><div class="button outline">Enter details manually</div><div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div></div></section><section><h2 class="screen-title">05 · Setup · Details</h2><div class="phone"><div class="statusbar"><span>9:41</span><span>●●● ▰</span></div><div class="brand"><img class="brand-logo" src="../nudge-logo.svg" alt="NUDGE"></div><h2>Medicine details</h2><p class="sub">Check the label and add the details.</p><div class="photo"><strong>Photo added</strong><p>Prescription or medicine packaging</p></div><div class="field"><label>MEDICINE NAME</label><div class="input">Amitriptyline 10mg</div></div><div class="field"><label>DOSE</label><div class="input">1 tablet</div></div><div class="field"><label>REMINDER TIME</label><div class="input">8:00 am</div></div><div class="field"><label>COLOUR OR DESCRIPTION</label><div class="input">e.g. Blue, round tablet</div></div><div class="setting"><span>Read reminder aloud</span><b>ON　●</b></div><div class="button">Save medicine</div><div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div></div></section>
-</main></body></html>
+
+<div class="band" id="sec-today">
+<div class="chapter">
+  <h3>Today</h3>
+  <p>Today starts empty. After a prescription is added in Setup, the day’s medicines appear here.</p>
+</div>
+
+<section>
+  <h2 class="screen-title">01 · Today · Empty</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <h2>Today's pills</h2>
+      <p class="sub">Tuesday, 1 December</p>
+      <div class="empty-box">
+        <div class="title">No medicines yet</div>
+        <p>Add your prescription in Setup to see today's medicines.</p>
+        <div class="button">Go to Setup</div>
+      </div>
+      <span class="reset">Reset demo</span>
+    </div>
+    <div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">02 · Today · After prescription</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <h2>Today's pills</h2>
+      <p class="sub">Tuesday, 1 December</p>
+      <div class="button dark">Talk to Mia</div>
+      <div class="group">Morning · 8:00 am</div>
+      <div class="card">
+        <div class="row">
+          <i class="pill whiteblue"></i>
+          <div>
+            <div class="name">Amlodipine 5 mg</div>
+            <div class="meta">White and blue pill · 5 mg · One tablet each morning · for blood pressure</div>
+            <div class="state">○ NOT TAKEN</div>
+          </div>
+          <div class="time">8:00</div>
+        </div>
+        <div class="button">Take now</div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <i class="pill striped"></i>
+          <div>
+            <div class="name">Metformin 500 mg</div>
+            <div class="meta">White pill · 500 mg · With breakfast · for diabetes</div>
+            <div class="state">○ NOT TAKEN</div>
+          </div>
+          <div class="time">8:00</div>
+        </div>
+        <div class="button">Take now</div>
+      </div>
+      <div class="group">Evening · 8:00 pm</div>
+      <div class="card">
+        <div class="row">
+          <i class="pill striped"></i>
+          <div>
+            <div class="name">Donepezil 5 mg</div>
+            <div class="meta">White pill · 5 mg · One each evening · for memory</div>
+            <div class="state">○ NOT TAKEN</div>
+          </div>
+          <div class="time">8:00</div>
+        </div>
+        <div class="button">Take now</div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <i class="pill striped"></i>
+          <div>
+            <div class="name">Atorvastatin 20 mg</div>
+            <div class="meta">White pill · 20 mg · One each evening · for cholesterol</div>
+            <div class="state">○ NOT TAKEN</div>
+          </div>
+          <div class="time">8:00</div>
+        </div>
+        <div class="button">Take now</div>
+      </div>
+      <span class="reset">Reset demo</span>
+    </div>
+    <div class="sb" style="top:90px;bottom:58px;height:auto"><i style="top:0;height:42%"></i></div>
+    <div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+</div>
+<div class="band" id="sec-reminder">
+<div class="chapter">
+  <h3>Talking to Mia</h3>
+  <p>Take now (or Talk to Mia) opens this screen. The top right shows the user's name, not the word Reminder. Mia asks about the dose; the person can tap or say Yes, Not yet, or I'm not sure.</p>
+</div>
+
+<section>
+  <h2 class="screen-title">03 · Mia · Asking</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <div class="avatar">◖))</div>
+      <p class="group center" style="margin-top:0">Morning medicine</p>
+      <div class="prompt">Have you taken your<br>white and blue blood pressure pill?</div>
+      <p class="sub center">Amlodipine 5 mg · 5 mg · due now</p>
+      <div class="note">The reminder is being read aloud.</div>
+      <div class="button">Yes, I took it</div>
+      <div class="button outline">Not yet</div>
+      <div class="button pale">I'm not sure</div>
+      <p class="sub center" style="margin-top:12px">You can also say “yes”, “not yet”, or “I'm not sure” out loud.</p>
+    </div>
+    <div class="sb" style="top:90px;bottom:58px"><i style="top:0;height:70%"></i></div>
+    <div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">04 · Mia · Not yet</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <div class="avatar compact">◖))</div>
+      <p class="group center" style="margin-top:0">Morning medicine</p>
+      <div class="prompt" style="font-size:20px;margin:8px 0 6px">Let's take your white and blue blood pressure pill now.</div>
+      <p class="sub center">Amlodipine 5 mg · 5 mg</p>
+      <div class="dirs">
+        <b>Let's take it now</b>
+        <ol>
+          <li>Your pill box is on the kitchen counter.</li>
+          <li>Look in today's compartment for your white and blue blood pressure pill. That's Amlodipine, 5 milligrams, 5 mg.</li>
+          <li>Take one tablet with a glass of water.</li>
+          <li>When you have taken it, press I've taken it now.</li>
+        </ol>
+      </div>
+      <div class="button">I've taken it now</div>
+    </div>
+    <div class="sb" style="top:90px;bottom:58px"><i style="top:0;height:62%"></i></div>
+    <div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">05 · Mia · Not sure</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <div class="avatar compact">◖))</div>
+      <p class="group center" style="margin-top:0">Morning medicine</p>
+      <div class="prompt">Don't take another one just now.</div>
+      <p class="sub center">Check today's compartment in your pill box on the kitchen counter.</p>
+      <div class="notice-box"><b>Carer notified</b><br>This is only a demo message. In a real app, Margaret's family would be told she was not sure about this dose.</div>
+      <div class="button dark">Back to today's pills</div>
+    </div>
+    <div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+</div>
+<div class="band" id="sec-history">
+<div class="chapter">
+  <h3>Taken and History</h3>
+  <p>After a Yes, the dose is marked taken. History lists doses ticked off on this device.</p>
+</div>
+
+<section>
+  <h2 class="screen-title">06 · Dose taken</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Today</div></div>
+    <div class="body">
+      <div class="check">✓</div>
+      <div class="center">
+        <h2>Dose taken</h2>
+        <p class="sub">Amlodipine 5 mg · 5 mg · 8:04 am</p>
+      </div>
+      <div class="warn"><b>✓ DOSE TAKEN</b><br>This dose is recorded. Do not take another.</div>
+      <div class="button dark">Back to today's pills</div>
+    </div>
+    <div class="nav"><b>⌂ Today</b><span>◷ History</span><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">07 · History · Empty</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <h2>Recent doses</h2>
+      <p class="sub">A simple record of doses marked taken on this device.</p>
+      <div class="empty-box">
+        <p style="margin:0">No medicines added yet. Add a prescription in Setup first.</p>
+      </div>
+    </div>
+    <div class="nav"><span>⌂ Today</span><b>◷ History</b><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">08 · History · Taken</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="profile">Margaret ▾</div></div>
+    <div class="body">
+      <h2>Recent doses</h2>
+      <p class="sub">A simple record of doses marked taken on this device.</p>
+      <div class="card">
+        <div class="row">
+          <i class="pill whiteblue"></i>
+          <div>
+            <div class="name">Amlodipine 5 mg</div>
+            <div class="meta">5 mg · One tablet each morning · for blood pressure</div>
+            <div class="state taken">✓ TAKEN · 8:04 am</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><span>⌂ Today</span><b>◷ History</b><span>⚙ Setup</span></div>
+  </div>
+</section>
+
+</div>
+<div class="band" id="sec-setup">
+<div class="chapter">
+  <h3>Setup</h3>
+  <p>Language sits above Prescription. The tab bar stays pinned while Setup scrolls inside the phone frame. Cancel in the top right goes back to Today.</p>
+</div>
+
+<section>
+  <h2 class="screen-title">09 · Setup · Language</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="cancel">Cancel</div></div>
+    <div class="body">
+      <h2>Setup</h2>
+      <p class="sub">Add medicines and reminder times for Margaret.</p>
+      <div class="card">
+        <div class="heading">Language</div>
+        <div class="select">English</div>
+        <div class="options">
+          <div class="on">English</div>
+          <div>中文</div>
+          <div>Español</div>
+          <div>Français</div>
+          <div>العربية</div>
+          <div>हिन्दी</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="heading">Prescription</div>
+        <div class="photo">
+          <strong>Upload a prescription photo</strong>
+          <p>We'll show the medicines we find, and you can check each one.</p>
+          <div class="button">Upload prescription photo</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="heading">Add a medicine</div>
+        <div class="button outline">Enter details manually</div>
+      </div>
+      <span class="reset">Reset demo</span>
+    </div>
+    <div class="sb" style="top:90px;bottom:58px"><i style="top:0;height:58%"></i></div>
+    <div class="nav"><span>⌂ Today</span><span>◷ History</span><b>⚙ Setup</b></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">10 · Setup · Manual details</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="cancel">Cancel</div></div>
+    <div class="body">
+      <div class="card" style="margin-top:-8px">
+        <div class="heading">Add a medicine</div>
+        <div class="field"><label>MEDICINE NAME</label><div class="input">e.g. Amlodipine 5 mg</div></div>
+        <div class="field"><label>DOSE</label><div class="input">1 tablet</div></div>
+        <div class="field"><label>COLOUR OR DESCRIPTION</label><div class="input">White and blue</div></div>
+        <div class="field"><label>REMINDER TIME</label><div class="input">08:00</div></div>
+        <div class="setting"><span>Read reminder aloud</span><b>ON　●</b></div>
+        <div class="setting"><span>Repeat every day</span><b>ON　●</b></div>
+        <p class="sub" style="margin:10px 0 0">Enter the medicine and dose exactly as shown on the prescription label.</p>
+        <div class="button">Save medicine</div>
+        <div class="button outline">Add another medicine</div>
+      </div>
+      <span class="reset">Reset demo</span>
+    </div>
+    <div class="sb" style="top:90px;bottom:58px"><i style="top:48%;height:40%"></i></div>
+    <div class="nav"><span>⌂ Today</span><span>◷ History</span><b>⚙ Setup</b></div>
+  </div>
+</section>
+
+</div>
+<div class="band" id="sec-upload">
+<div class="chapter">
+  <h3>Prescription photo</h3>
+  <p>Uploading a photo opens a popup. After a short “Reading your prescription…” pause, the demo fills four sample medicines. Check each one with Next, then Finish.</p>
+</div>
+
+<section>
+  <h2 class="screen-title">11 · Upload · Reading</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="cancel">Cancel</div></div>
+    <div class="body">
+      <h2>Setup</h2>
+      <p class="sub">Add medicines and reminder times for Margaret.</p>
+      <div class="card"><div class="heading">Language</div><div class="select">English</div></div>
+      <div class="card">
+        <div class="heading">Prescription</div>
+        <div class="photo"><strong>Upload a prescription photo</strong><p>We'll show the medicines we find, and you can check each one.</p><div class="button">Upload prescription photo</div></div>
+      </div>
+    </div>
+    <div class="modal-bg mid">
+      <div class="modal">
+        <div class="rx-close">×</div>
+        <div class="rx-title">Prescription</div>
+        <div class="rx-thumb">Prescription photo</div>
+        <div class="spin"></div>
+        <p class="sub center" style="margin-bottom:8px">Reading your prescription…</p>
+      </div>
+    </div>
+    <div class="nav"><span>⌂ Today</span><span>◷ History</span><b>⚙ Setup</b></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">12 · Upload · Next</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="cancel">Cancel</div></div>
+    <div class="body">
+      <h2>Setup</h2>
+      <p class="sub">Add medicines and reminder times for Margaret.</p>
+    </div>
+    <div class="modal-bg bottom">
+      <div class="modal tall">
+        <div class="rx-close">×</div>
+        <div class="rx-title">Prescription</div>
+        <div class="rx-thumb">Prescription photo</div>
+        <p class="found">We found 4 medicines</p>
+        <p class="found">For Margaret Smith</p>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+        <h2 class="heading" style="font-size:18px;margin:4px 0 6px">Medicine 1 of 4</h2>
+<div class="rx-form">
+        <div class="field"><label>MEDICINE NAME</label><div class="input">Amlodipine 5 mg</div></div>
+        <div class="field"><label>DOSE</label><div class="input">5 mg</div></div>
+        <div class="field"><label>WHAT IT'S FOR</label><div class="input">blood pressure</div></div>
+        <div class="field">
+          <label>TIME</label>
+          <div class="times"><div class="button outline on">8am</div><div class="button outline">8pm</div></div>
+        </div>
+        <div class="field"><label>INSTRUCTIONS</label><div class="input">One tablet each morning</div></div>
+        <div class="field"><label>PILL DESCRIPTION</label><div class="input">White and blue pill</div></div>
+        <div class="field"><label>QUANTITY</label><div class="input">28</div></div>
+        </div>
+<div class="rx-actions">
+          <div class="button outline disabled">Back</div>
+          <div class="button">Next</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb" style="top:148px;bottom:118px"><i style="top:0;height:55%"></i></div>
+    <div class="nav"><span>⌂ Today</span><span>◷ History</span><b>⚙ Setup</b></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="screen-title">13 · Upload · Finish</h2>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="topbar"><div class="brand"><img class="brand-logo" src="../app/nudge-logo.svg" alt="NUDGE"></div><div class="cancel">Cancel</div></div>
+    <div class="body">
+      <h2>Setup</h2>
+      <p class="sub">Add medicines and reminder times for Margaret.</p>
+    </div>
+    <div class="modal-bg bottom">
+      <div class="modal tall">
+        <div class="rx-close">×</div>
+        <div class="rx-title">Prescription</div>
+        <div class="rx-thumb">Prescription photo</div>
+        <p class="found">We found 4 medicines</p>
+        <p class="found">For Margaret Smith</p>
+        <div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div>
+        <h2 class="heading" style="font-size:18px;margin:4px 0 6px">Medicine 4 of 4</h2>
+<div class="rx-form">
+        <div class="field"><label>MEDICINE NAME</label><div class="input">Atorvastatin 20 mg</div></div>
+        <div class="field"><label>DOSE</label><div class="input">20 mg</div></div>
+        <div class="field"><label>WHAT IT'S FOR</label><div class="input">cholesterol</div></div>
+        <div class="field">
+          <label>TIME</label>
+          <div class="times"><div class="button outline">8am</div><div class="button outline on">8pm</div></div>
+        </div>
+        <div class="field"><label>INSTRUCTIONS</label><div class="input">One each evening</div></div>
+        <div class="field"><label>PILL DESCRIPTION</label><div class="input">White pill</div></div>
+        <div class="field"><label>QUANTITY</label><div class="input">28</div></div>
+        </div>
+<div class="rx-actions">
+          <div class="button outline">Back</div>
+          <div class="button">Finish</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb" style="top:148px;bottom:118px"><i style="top:0;height:55%"></i></div>
+    <div class="nav"><span>⌂ Today</span><span>◷ History</span><b>⚙ Setup</b></div>
+  </div>
+</section>
+
+</div>
+</main>
+</body>
+</html>

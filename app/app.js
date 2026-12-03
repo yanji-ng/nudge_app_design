@@ -1422,7 +1422,7 @@
       setTop(displayName(), false);
       renderToday();
     } else if (name === "reminder") {
-      setTop(t("reminderTitle"), false);
+      setTop(displayName(), false);
       renderReminder();
     } else if (name === "done") {
       setTop(t("navToday"), false);
@@ -2701,7 +2701,7 @@
     if (state.screen === "setup") {
       setTop(t("cancel"), true, function () { showScreen("today"); });
     } else if (state.screen === "reminder") {
-      setTop(t("reminderTitle"), false);
+      setTop(displayName(), false);
     } else if (state.screen === "done") {
       setTop(t("navToday"), false);
     } else {
